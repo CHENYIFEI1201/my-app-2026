@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>GitHub Gemini Quiz Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #dbeafe, #fce7f3);
+      text-align: center;
+      padding: 40px;
+    }
+
+    .game {
+      background: white;
+      max-width: 650px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    .question {
+      font-size: 22px;
+      margin: 25px 0;
+      font-weight: bold;
+    }
+
+    button {
+      display: block;
+      width: 80%;
+      margin: 12px auto;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #6366f1;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #score {
+      margin-top: 15px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="game">
+    <h1>GitHub & Gemini CLI クイズゲーム</h1>
+    <p>正しい手順を選んで、アプリ公開を目指そう！</p>
+
+    <div id="question" class="question"></div>
+    <div id="answers"></div>
+    <div id="result"></div>
+    <div id="score"></div>
+  </div>
+
+  <script>
+    const quiz = [
+      {
+        question: "最初にアクセスするサイトはどれ？",
+        answers: ["GitHub", "YouTube", "Instagram"],
+        correct: "GitHub"
+      },
+      {
+        question: "GitHubで作成するものは？",
+        answers: ["リポジトリ", "写真フォルダ", "動画アプリ"],
+        correct: "リポジトリ"
+      },
+      {
+        question: "Gemini CLIをインストールするコマンドは？",
+        answers: [
+          "npm install -g @google/gemini-cli",
+          "gemini start",
+          "github install gemini"
+        ],
+        correct: "npm install -g @google/gemini-cli"
+      },
+      {
+        question: "インストール後に入力する言葉は？",
+        answers: ["gemini", "start", "pages"],
+        correct: "gemini"
+      },
+      {
+        question: "作ったアプリを公開する機能は？",
+        answers: ["GitHub Pages", "Google Drive", "LINE"],
+        correct: "GitHub Pages"
+      },
+      {
+        question: "最後に課題として提出するものは？",
+        answers: ["GitHubのリポジトリURL", "写真", "スクリーンショットだけ"],
+        correct: "GitHubのリポジトリURL"
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const resultEl = document.getElementById("result");
+    const scoreEl = document.getElementById("score");
+
+    function showQuestion() {
+      resultEl.textContent = "";
+      answersEl.innerHTML = "";
+
+      if (current >= quiz.length) {
+        questionEl.textContent = "ゲームクリア！";
+        answersEl.innerHTML = `
+          <p>おつかれさまでした。GitHub Pages公開までの流れを学びました。</p>
+          <button onclick="restart()">もう一度遊ぶ</button>
+        `;
+        scoreEl.textContent = "スコア：" + score + " / " + quiz.length;
+        return;
+      }
+
+      const q = quiz[current];
+      questionEl.textContent = q.question;
+
+      q.answers.forEach(answer => {
+        const btn = document.createElement("button");
+        btn.textContent = answer;
+        btn.onclick = () => checkAnswer(answer);
+        answersEl.appendChild(btn);
+      });
+
+      scoreEl.textContent = "問題 " + (current + 1) + " / " + quiz.length + "　スコア：" + score;
+    }
+
+    function checkAnswer(answer) {
+      if (answer === quiz[current].correct) {
+        score++;
+        resultEl.textContent = "正解！";
+        resultEl.style.color = "green";
+      } else {
+        resultEl.textContent = "不正解...";
+        resultEl.style.color = "red";
+      }
+
+      current++;
+      setTimeout(showQuestion, 800);
+    }
+
+    function restart() {
+      current = 0;
+      score = 0;
+      showQuestion();
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
